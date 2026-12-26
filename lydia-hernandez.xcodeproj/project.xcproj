@@ -11,20 +11,20 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "MyTool", "target-membership": [ "MyTool" ] },
+    { "kind": "folder", "path": "lydia-hernandez", "target-membership": [ "lydia-hernandez" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/MyTool", "id": "000000000000000000000120", "type": "compiled.mach-o.executable", "index": false },
+        { "path": "<PRODUCTS>/lydia-hernandez", "id": "000000000000000000000120", "type": "compiled.mach-o.executable", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "MyTool",
+      "name": "lydia-hernandez",
       "id": "000000000000000100000000",
-      "product": "Products/MyTool",
+      "product": "Products/lydia-hernandez",
       "product-type": "tool",
       "build-phases": [
         "compile-sources",
