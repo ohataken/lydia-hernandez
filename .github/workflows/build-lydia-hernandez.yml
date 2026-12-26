@@ -7,10 +7,16 @@ on:
         description: 'Branch to build'
         required: true
         default: 'main'
+      version:
+        description: 'Version to build (e.g. 0.1.0)'
+        required: true
 
 jobs:
   build:
     runs-on: xcode-27
+
+    env:
+      ARCHIVE: lydia-hernandez-${{ github.event.inputs.version }}.tar.gz
 
     steps:
     - uses: actions/checkout@v7
@@ -29,9 +35,13 @@ jobs:
           -configuration Release \
           -derivedDataPath build
 
+    - name: Create archive
+      run: |
+        tar -czf "$ARCHIVE" -C build/Build/Products/Release lydia-hernandez
+
     - name: Upload build artifacts
       uses: actions/upload-artifact@v7
       with:
         name: lydia-hernandez-build
-        path: build/Build/Products/Release/lydia-hernandez
+        path: ${{ env.ARCHIVE }}
         retention-days: 1
