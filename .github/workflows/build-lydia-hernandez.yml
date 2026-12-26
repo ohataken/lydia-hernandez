@@ -28,3 +28,10 @@ jobs:
           -scheme lydia-hernandez \
           -configuration Release \
           -derivedDataPath build
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: lydia-hernandez-build
+        path: build/Build/Products/Release/lydia-hernandez
+        retention-days: 1
