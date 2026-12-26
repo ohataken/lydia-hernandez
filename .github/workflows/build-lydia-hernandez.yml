@@ -1,0 +1,30 @@
+name: build-lydia-hernandez
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to build'
+        required: true
+        default: 'main'
+
+jobs:
+  build:
+    runs-on: xcode-27
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.event.inputs.branch }}
+
+    - name: Set up Xcode
+      run: |
+        sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+        xcode-select -p
+
+    - name: Build lydia-hernandez
+      run: |
+        xcodebuild build \
+          -scheme lydia-hernandez \
+          -configuration Release \
+          -derivedDataPath build
