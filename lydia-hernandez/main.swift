@@ -4,13 +4,13 @@ let usage = """
     usage: lydia-hernandez <subcommand>
 
     subcommands:
-      list    list windows
+      list    print all windows as JSONL
 
     """
 
 switch CommandLine.arguments.dropFirst().first {
 case "list":
-    break
+    try list()
 default:
     FileHandle.standardError.write(Data(usage.utf8))
     exit(EXIT_FAILURE)
